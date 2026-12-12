@@ -14,3 +14,15 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+      # The eval gate. CI has no database or model, so it checks the committed baseline:
+      # it must come from the current golden set and meet the floors in gate.toml.
+      # A real comparison runs locally with `just gate` after `just eval-smoke`.
+      - name: eval gate
+        run: |
+          if ls baselines/*.json >/dev/null 2>&1; then
+            for baseline in baselines/*.json; do
+              uv run sql-agent-evals gate "$baseline" --check-baseline
+            done
+          else
+            echo "no baseline committed yet: run 'just eval-smoke' and 'just baseline'"
+          fi
