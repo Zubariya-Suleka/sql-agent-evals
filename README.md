@@ -4,7 +4,19 @@
 
 A 100-question golden set over the Olist e-commerce data, with verified gold answers, and the pipeline that scores [sql-agent](https://github.com/Zubariya-Suleka/sql-agent) against it.
 
-> Week 2 (the golden set) is done. Week 3 adds the eval runner, the LLM judge, the HTML report and the CI gate.
+The pipeline: the runner asks the agent every question, re-runs its SQL and scores the rows; an optional LLM judge grades the words around the SQL; the report shows both; the CI gate fails a change that makes the agent worse.
+
+```mermaid
+flowchart LR
+    golden[("golden.jsonl<br/>100 cases")] --> runner
+    runner -->|"sql-agent ask --json"| agent["sql-agent"]
+    agent --> runner
+    runner -->|"re-run its SQL as agent_ro"| db[("Olist Postgres")]
+    runner -->|"compare with gold rows"| results[("results.jsonl")]
+    runner -.->|"--judge, via llm-gateway"| judge["LLM judge"]
+    results --> report["summary.json<br/>report.html"]
+    report --> gate{"gate vs<br/>baseline"}
+```
 
 ## The golden set
 
@@ -58,6 +70,32 @@ Because of those rules, questions follow some rules of their own:
 - **No two same-typed values side by side.** Since column order is ignored, a swapped pair like "late average, on-time average" would wrongly match.
 - **Top-n "which" questions compare as sets** (`order_matters: false`). Listing the right 5 states in another order is still right.
 
+## How a run is scored
+
+[runner.py](src/sql_agent_evals/runner.py) asks [sql-agent](https://github.com/Zubariya-Suleka/sql-agent) each question through its own CLI (`sql-agent ask --json`), so this repo never imports the agent and can score any version of it. [score.py](src/sql_agent_evals/score.py) then decides pass or fail:
+
+- **Status first.** The agent must pick the expected status. Answering "Who is the best seller?" fails, and so does refusing a question the data can answer.
+- **Then the rows.** For an answered case, the agent's SQL is run again here, as the same read-only role, and its rows are compared with the stored gold result by the rules above. The answer text plays no part in pass or fail.
+- **Errors count.** A run that ends without an answer (step limit, gateway error) fails with its reason.
+
+The summary reports execution accuracy over the answered cases, status accuracy over all, how the ambiguous and unanswerable cases were handled, results by bucket and difficulty, steps and tokens.
+
+**The LLM judge** ([judge.py](src/sql_agent_evals/judge.py), `--judge`) checks what execution accuracy can't see: whether the short answer states values that agree with the gold rows, and whether a refusal names the real gap. It runs on a different model from the agent's (gpt-oss-120b by default), so it isn't grading its own writing, at temperature 0 through llm-gateway, so a re-run is served from the cache. Its verdict sits next to the score and never changes pass or fail: a judge is a model too.
+
+**Runs resume.** Each case is written to `results/<name>/results.jsonl` as soon as it's scored. Starting the same `--name` again skips finished cases, and the gateway cache replays model calls already made. A full run is about 480K tokens, more than two days of one model's free budget, so this matters. A run refuses to resume if the golden set changed under it.
+
+**The report** is one self-contained `report.html` per run: the headline numbers, a table by bucket and every case with its reason, the judge's verdict, the agent's answer and SQL.
+
+## The CI gate
+
+[gate.py](src/sql_agent_evals/gate.py) compares a run with a committed baseline in [baselines/](baselines/) and fails if any headline metric falls more than `max_drop` below it ([gate.toml](gate.toml); 0 by default, so no smoke case may get worse). It names the cases that started failing. It also fails when the run and the baseline used different golden sets or different cases, because those numbers can't be compared. Floors (absolute minimums) are in the same file, left unset until the first real baseline.
+
+CI has no database and no model, so on every push it checks each committed baseline alone: it must come from the current golden set and meet the floors. Editing a gold query without re-running the eval therefore turns CI red. The comparison of a new run runs locally (`just gate`), where the agent can actually be called.
+
+## Results
+
+No scored run yet. The first smoke run, and the baseline from it, come next.
+
 ## Run it
 
 Needs the Olist Postgres from [sql-agent](https://github.com/Zubariya-Suleka/sql-agent) (`just db up`, `just load` there).
@@ -69,4 +107,14 @@ cp .env.example .env
 just setup
 just build-gold     # re-run and re-verify every gold query
 just test           # runs without a database, as in CI
+```
+
+Scoring the agent also needs [llm-gateway](https://github.com/Zubariya-Suleka/llm-gateway) running with a Groq key, and a sql-agent checkout next to this one (`SQL_AGENT_DIR` in `.env`):
+
+```
+just eval-smoke                  # 10 cases -> results/smoke/report.html
+just eval-smoke --judge          # same, with the LLM judge
+just eval full                   # all 100; run it again to resume
+just baseline                    # make results/smoke the committed baseline
+just gate                        # compare results/smoke with baselines/smoke.json
 ```

@@ -23,3 +23,23 @@ fmt:
 # run and verify gold queries (all, or some ids) and store their results
 build-gold *ids:
     uv run python scripts/build_gold.py {{ids}}
+
+# score the agent on the 10 smoke cases (needs Postgres, llm-gateway, ../sql-agent)
+eval-smoke *args:
+    uv run sql-agent-evals run --smoke --name smoke {{args}}
+
+# score the agent on all 100 cases; run the same line again to resume
+eval name="full" *args:
+    uv run sql-agent-evals run --name {{name}} {{args}}
+
+# rebuild a run's summary.json and report.html
+report name:
+    uv run sql-agent-evals report results/{{name}}
+
+# compare a run with the committed baseline, as CI does
+gate name="smoke":
+    uv run sql-agent-evals gate results/{{name}}/summary.json --baseline baselines/{{name}}.json
+
+# make a finished run the committed baseline
+baseline name="smoke":
+    uv run python -c "import shutil; shutil.copy('results/{{name}}/summary.json', 'baselines/{{name}}.json')"
