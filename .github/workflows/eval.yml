@@ -67,11 +67,13 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           mkdir -p "$LOGS"
+          # Without the key the data steps still run, so a first run checks them; the gateway
+          # step then stops the job.
           if [ -z "$GROQ_API_KEY" ]; then
-            echo "FAILED: the GROQ_API_KEY secret is not set in this repo" | tee -a "$LOGS/status.txt"
-            exit 1
+            echo "missing: the GROQ_API_KEY secret is not set in this repo" | tee -a "$LOGS/status.txt"
+          else
+            echo "ok: GROQ_API_KEY is set" | tee -a "$LOGS/status.txt"
           fi
-          echo "ok: GROQ_API_KEY is set" | tee -a "$LOGS/status.txt"
 
       - name: download the Olist dataset
         env:
@@ -118,6 +120,10 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PORT: "8100"
         run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "FAILED: no GROQ_API_KEY secret, so the gateway can't reach Groq" | tee -a "$LOGS/status.txt"
+            exit 1
+          fi
           nohup uv run gateway serve > "$LOGS/gateway.log" 2>&1 &
           for _ in $(seq 60); do
             curl -sf http://127.0.0.1:8100/healthz > /dev/null && break
@@ -143,9 +149,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch -q origin eval-results; then
-            git worktree add -q ../out FETCH_HEAD
+            git worktree add -q --detach ../out FETCH_HEAD
           else
-            git worktree add -q --detach ../out && git -C ../out checkout -q --orphan eval-results && git -C ../out rm -rq . || true
+            git worktree add -q --detach ../out
+            git -C ../out checkout -q --orphan eval-results
+            git -C ../out rm -rfq .
           fi
           mkdir -p "../out/$dest"
           cp -r "$LOGS" "../out/$dest/logs"
