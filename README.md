@@ -92,6 +92,10 @@ The summary reports execution accuracy over the answered cases, status accuracy 
 
 CI has no database and no model, so on every push it checks each committed baseline alone: it must come from the current golden set and meet the floors. Editing a gold query without re-running the eval therefore turns CI red. The comparison of a new run runs locally (`just gate`), where the agent can actually be called.
 
+## Eval runs in CI
+
+[eval.yml](.github/workflows/eval.yml) runs the whole eval on GitHub, with no laptop involved. It starts Postgres, downloads the Olist dataset from Kaggle, loads it with sql-agent's loader, and re-runs every gold query to confirm that this copy of the data gives the stored gold results. Then it starts llm-gateway in front of Groq, runs the smoke cases (or all 100), and builds the report and a baseline. Each run's status, logs, results, `report.html` and baseline are committed to the `eval-results` branch. It needs the `GROQ_API_KEY` repository secret; `KAGGLE_USERNAME` and `KAGGLE_KEY` are used only if Kaggle refuses the anonymous download. Start it from the Actions tab (**eval**, then **Run workflow**).
+
 ## Results
 
 No scored run yet. The first smoke run, and the baseline from it, come next.
