@@ -1,0 +1,102 @@
+q001  ok        1 rows   0.0s  set      How many orders have the status canceled?
+q002  ok        1 rows   0.0s  set      How many orders were purchased in 2017?
+q003  ok        1 rows   0.0s  set      How many sellers are located in the state of Sao Paulo (SP)?
+q004  ok        1 rows   0.2s  set      How many unique customers are there, counting people rather than per-order customer ids?
+q005  ok        1 rows   0.0s  set      What is the average review score across all reviews, rounded to 2 decimals?
+q006  ok        1 rows   0.0s  set      How many reviews gave a score of 1?
+q007  ok        1 rows   0.0s  set      How many reviews include a written comment message?
+q008  ok        1 rows   0.0s  set      How many products have no category?
+q009  ok        1 rows   0.0s  set      What is the heaviest product weight in grams, and how many products have exactly that weight? Return the weight and the number of products.
+q010  ok        1 rows   0.0s  set      How many order items have an item price above 1000 BRL, not counting freight?
+q011  ok        1 rows   0.1s  set      What is the total freight value of all order items in BRL, rounded to 2 decimals?
+q012  ok        1 rows   0.0s  set      How many payment records used the voucher payment type?
+q013  ok        1 rows   0.2s  set      How many orders were paid with more than one payment record?
+q014  ok        1 rows   0.0s  set      What is the largest number of installments used in a single payment?
+q015  ok        3 rows   0.1s  set      Which 3 payment types are used most often? Return each payment type with its number of payment records.
+q016  ok        5 rows   0.0s  set      Which 5 cities have the most sellers? Return each city with its number of sellers.
+q017  ok        1 rows   0.0s  set      How many orders were delivered to the customer after their estimated delivery date?
+q018  ok        1 rows   0.0s  set      How many orders have the status delivered but no customer delivery date recorded?
+q019  ok        1 rows   0.0s  set      On which day was the first order purchased, and on which day the last? Return the two dates (day only).
+q020  ok        3 rows   0.8s  set      Which 3 customer states have the fewest unique customers? Return each state with its number of unique customers.
+q021  ok        1 rows   0.4s  set      How many distinct zip code prefixes appear in the geolocation table?
+q022  ok        1 rows   0.0s  set      What percentage of order items have a freight value higher than the item price? Round to 1 decimal.
+q023  ok        1 rows   0.1s  set      How many orders were approved more than 7 days after they were purchased?
+q024  ok        1 rows   0.0s  set      How many different product categories, by their Portuguese names, appear in the products table?
+q025  ok        5 rows   0.0s  set      Which 5 states have the most sellers? Return each state with its number of sellers.
+q026  ok        1 rows   0.1s  set      How many orders were placed by customers in Rio de Janeiro state (RJ)?
+q027  ok        1 rows   0.4s  set      How many unique customers placed more than one order?
+q028  ok        1 rows   0.2s  set      What was the total item revenue (sum of item prices, excluding freight) of orders purchased in 2018, in BRL rounded to 2 decimals? Include orders of every status.
+q029  ok        5 rows   0.2s  set      Which 5 product categories, by English name, have the most order items? Return each English category name with its number of items.
+q030  ok        1 rows   0.1s  set      What is the average review score of orders from customers in Sao Paulo state (SP), rounded to 2 decimals?
+q031  ok        1 rows   0.3s  set      How many sellers sold at least one item to a customer in a different state from the seller's own state?
+q032  ok        1 rows   0.1s  ordered  Which seller state has the highest total item revenue (sum of item prices)? Return the state and the revenue in BRL rounded to 2 decimals.
+q033  ok        1 rows   0.2s  set      How many delivered orders (status delivered) received at least one review with a score of 5?
+q034  ok        1 rows   0.0s  set      For orders from customers in Roraima (RR), what is the average freight per order (the sum of freight over each order's items), in BRL rounded to 2 decimals?
+q035  ok        1 rows   0.0s  set      How many different products were sold by sellers located in Parana (PR)?
+q036  ok        1 rows   0.2s  set      Among orders purchased in 2017 that have at least one item, what is the average number of items per order, rounded to 2 decimals?
+q037  ok        5 rows   0.1s  set      Which 5 customer cities placed the most orders? Return each city with its number of orders.
+q038  ok        1 rows   0.0s  set      What is the average review score of orders that were delivered after their estimated delivery date, rounded to 2 decimals?
+q039  ok        1 rows   0.2s  set      How many order items were sold by a seller located in the same state as the customer who bought them?
+q040  ok        1 rows   0.0s  set      What is the total payment value of canceled orders, in BRL rounded to 2 decimals?
+q041  ok        5 rows   0.2s  set      Which 5 product categories, by English name, have the highest average item price? Return each English category name with its average price in BRL rounded to 2 decimals.
+q042  ok        1 rows   0.1s  set      How many unique customers from Minas Gerais (MG) wrote at least one review with a score of 1?
+q043  ok        1 rows   0.2s  set      Counting each order once, what was the average delivery time in days (from purchase to delivery to the customer, including fractions of a day) for delivered orders that include at least one item from a seller in Sao Paulo state (SP)? Round to 1 decimal.
+q044  ok        3 rows   0.4s  set      Which 3 customer states had the highest total payment value? Return each state with its total payment value in BRL rounded to 2 decimals.
+q045  ok        1 rows   0.0s  set      How many different products in the computers_accessories category (English name) were sold at least once?
+q046  ok        1 rows   0.3s  set      Counting each product once, what is the average number of product photos of products sold in orders purchased in 2018? Round to 2 decimals.
+q047  ok        1 rows   0.0s  set      How many orders from customers in Bahia (BA) were canceled?
+q048  ok        5 rows   0.6s  set      Which 5 seller cities have the most distinct orders? Return each city with its number of distinct orders.
+q049  ok        1 rows   0.1s  set      What is the average review score of orders that contain at least one product in the health_beauty category (English name)? Count each review once and round to 2 decimals.
+q050  ok        1 rows   0.0s  set      How many orders were placed by customers whose zip code prefix starts with 01?
+q051  ok        1 rows   0.1s  set      How many sellers never had an order that received a 5-star review? A review counts for every seller who sold items in that order.
+q052  ok        1 rows   0.1s  set      How many products in the catalogue have never been sold?
+q053  ok        1 rows   0.1s  set      Among delivered orders (orders with a customer delivery date) from customers in Sao Paulo state (SP), what percentage arrived after the estimated delivery date? Round to 1 decimal.
+q054  ok        5 rows   0.2s  set      Which 5 product categories, by English name, have the highest total freight value? Return each English category name with its total freight in BRL rounded to 2 decimals.
+q055  ok        1 rows   0.1s  set      How many unique customers bought from the seller who sold the most order items?
+q056  ok        1 rows   0.0s  set      How many orders contain at least one product whose category has no English translation? Products with no category at all don't count.
+q057  ok        1 rows   0.1s  set      What was the total item revenue (sum of item prices) of the furniture_decor category (English name) in orders purchased in 2018, in BRL rounded to 2 decimals?
+q058  ok        1 rows   0.0s  set      How many reviews belong to orders that were never delivered to the customer (no customer delivery date)?
+q059  ok        1 rows   0.3s  ordered  Which customer state has the highest average payment value per payment record? Return the state and the average in BRL rounded to 2 decimals.
+q060  ok        1 rows   0.0s  set      How many sellers based in Rio de Janeiro state (RJ) sold at least one item to a customer in Sao Paulo state (SP)?
+q061  ok       12 rows   0.0s  set      For each month of 2017, how many orders were purchased? Return the month number (1 to 12) and the number of orders.
+q062  ok        6 rows   0.7s  set      What was the monthly GMV (sum of item price plus freight) for orders purchased in each month from January to June 2018? Return the month number (1 to 6) and the GMV in BRL rounded to 2 decimals. Include orders of every status.
+q063  ok        5 rows   0.2s  set      Among delivered orders (orders with a customer delivery date), which 5 customer states have the highest percentage of orders that arrived after the estimated delivery date? Return each state with its percentage rounded to 1 decimal.
+q064  ok        3 rows   0.2s  set      For each year of purchase (2016, 2017 and 2018), what is the average review score of the orders purchased that year? Return the year and the average rounded to 2 decimals.
+q065  ok        8 rows   0.1s  set      How many orders are there in each order status? Return each status with its number of orders.
+q066  ok        1 rows   0.1s  set      For approved orders, what is the average time from purchase to approval in hours, rounded to 2 decimals?
+q067  ok        1 rows   0.1s  ordered  On which day of the week are the most orders purchased? Return the English name of the day and the number of orders.
+q068  ok        1 rows   0.1s  ordered  At which hour of the day (0 to 23) are the most orders purchased? Return the hour and the number of orders.
+q069  ok        1 rows   0.1s  set      What is the average total payment per order (the sum of all payments of an order), in BRL rounded to 2 decimals?
+q070  ok        3 rows   0.5s  set      For each year, how many unique customers made their first purchase that year? Return the year and the number of new customers.
+q071  ok       12 rows   0.1s  set      For each month of 2017, how many orders had been purchased in 2017 up to and including that month? Return the month number (1 to 12) and the running total.
+q072  ok        4 rows   0.1s  set      For each quarter of 2017, how many orders were purchased? Return the quarter number (1 to 4) and the number of orders.
+q073  ok        1 rows   0.1s  set      What is the median value of a payment record, in BRL rounded to 2 decimals?
+q074  ok        5 rows   0.1s  set      For each review score from 1 to 5, what is the average delivery time in days (from purchase to delivery to the customer, including fractions of a day) of the delivered orders with that score? Return the score and the average rounded to 1 decimal.
+q075  ok        1 rows   0.1s  set      How many more orders were purchased in 2017 than in 2016?
+q076  ok        1 rows   0.1s  ordered  Which month had the most orders purchased in the whole dataset? Return the year, the month number and the number of orders.
+q077  ok        5 rows   0.0s  set      For each payment type, what is the average number of installments, rounded to 2 decimals? Return the payment type and the average.
+q078  ok        1 rows   0.0s  set      What percentage of all orders have the status canceled or unavailable? Round to 2 decimals.
+q079  ok        3 rows   0.4s  set      For orders purchased in 2018, which 3 customer states have the highest average freight value per order item? Return each state with its average freight in BRL rounded to 2 decimals.
+q080  ok        1 rows   0.1s  set      How many sellers made their first sale in 2018, judging by the purchase date of the orders they sold items in?
+q081  ok        1 rows   0.0s  set      For orders delivered after their estimated delivery date, how many days late were they on average (delivery date minus estimated date, including fractions of a day)? Round to 1 decimal.
+q082  ok        1 rows   0.2s  set      In orders purchased in 2017, what percentage of order items were sold by sellers located in Sao Paulo state (SP)? Round to 1 decimal.
+q083  ok        1 rows   0.2s  ordered  Which month from January to August 2018 had the highest average review score for the orders purchased in that month? Return the month number and the average score rounded to 2 decimals.
+q084  ok        3 rows   0.1s  set      For each year of purchase, what percentage of that year's orders were paid at least partly with a voucher? Return the year and the percentage rounded to 1 decimal.
+q085  ok        1 rows   0.0s  set      What is the standard deviation of order item prices, in BRL rounded to 2 decimals?
+q086  needs_clarification (no SQL)  Who is the best seller?
+q087  needs_clarification (no SQL)  What was the revenue in the third quarter?
+q088  needs_clarification (no SQL)  Which product category is the most popular?
+q089  needs_clarification (no SQL)  How fast is delivery?
+q090  needs_clarification (no SQL)  Which customers are the most valuable?
+q091  needs_clarification (no SQL)  How many big orders were there?
+q092  needs_clarification (no SQL)  Which seller performs the worst?
+q093  needs_clarification (no SQL)  What is the average order value in the good months?
+q094  cannot_answer       (no SQL)  What was the profit margin on electronics in 2018?
+q095  cannot_answer       (no SQL)  How many visitors came to the website in 2017?
+q096  cannot_answer       (no SQL)  What is the average age of our customers?
+q097  cannot_answer       (no SQL)  Which marketing campaign brought in the most orders?
+q098  cannot_answer       (no SQL)  How many items did customers return in 2018?
+q099  cannot_answer       (no SQL)  What are the names of the 5 best-selling products?
+q100  cannot_answer       (no SQL)  Which delivery carrier had the shortest average delivery time?
+
+100 cases, 85 with gold SQL, 0 failing
