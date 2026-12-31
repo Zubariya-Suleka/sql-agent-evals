@@ -1,0 +1,14 @@
+# Thresholds for `sql-agent-evals gate`.
+#
+# Floors are absolute minimums. They start unset: set them from the first real baseline,
+# a little below what the agent scores, so CI catches a real drop and not noise.
+[floors]
+# pass_rate = 0.6
+# execution_accuracy = 0.6
+# decline_accuracy = 0.5
+# max_agent_errors = 1
+
+[regression]
+# How far any metric may fall below the committed baseline. On the 10-case smoke subset
+# one case is 10%, so 0.0 means "no case may get worse".
+max_drop = 0.0

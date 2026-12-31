@@ -1,0 +1,1 @@
+FAILED: the GROQ_API_KEY secret is not set in this repo
