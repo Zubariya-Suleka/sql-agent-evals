@@ -1,0 +1,5 @@
+missing: the GROQ_API_KEY secret is not set in this repo
+ok: Olist dataset downloaded (9 CSVs)
+ok: database loaded
+ok: all gold results match this copy of the data
+FAILED: no GROQ_API_KEY secret, so the gateway can't reach Groq

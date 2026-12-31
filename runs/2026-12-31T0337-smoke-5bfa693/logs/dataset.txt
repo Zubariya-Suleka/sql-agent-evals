@@ -1,0 +1,10 @@
+total 123248
+-rw-r--r-- 1 runner runner  9033957 Oct  1  2021 olist_customers_dataset.csv
+-rw-r--r-- 1 runner runner 61273883 Oct  1  2021 olist_geolocation_dataset.csv
+-rw-r--r-- 1 runner runner 15438671 Oct  1  2021 olist_order_items_dataset.csv
+-rw-r--r-- 1 runner runner  5777138 Oct  1  2021 olist_order_payments_dataset.csv
+-rw-r--r-- 1 runner runner 14451670 Oct  1  2021 olist_order_reviews_dataset.csv
+-rw-r--r-- 1 runner runner 17654914 Oct  1  2021 olist_orders_dataset.csv
+-rw-r--r-- 1 runner runner  2379446 Oct  1  2021 olist_products_dataset.csv
+-rw-r--r-- 1 runner runner   174703 Oct  1  2021 olist_sellers_dataset.csv
+-rw-r--r-- 1 runner runner     2613 Oct  1  2021 product_category_name_translation.csv
